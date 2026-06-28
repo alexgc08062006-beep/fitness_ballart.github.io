@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Fitness Ballart | Entrenador Personal</title>
+  <meta name="description" content="Entrenador personal online y presencial. Planes desde 20€/mes. Solicita tu valoración gratuita." />
+  <meta name="keywords" content="entrenador personal, fitness, musculación, pérdida de peso, entrenamiento online, Eric Ballart" />
+  <meta name="author" content="Eric Ballart" />
+
+  <meta property="og:title" content="Fitness Ballart | Entrenador Personal" />
+  <meta property="og:description" content="Planes de entrenamiento 100% personalizados desde 20€/mes. Empieza tu transformación hoy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://TU_USUARIO.github.io" />
+  <meta property="og:image" content="https://TU_USUARIO.github.io/og-image.jpg" />
+
+  <link rel="canonical" href="https://TU_USUARIO.github.io" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --accent: #d4ff00;
+      --accent-dim: #a8cc00;
+      --text: #ffffff;
+      --text-muted: #888888;
+      --text-dim: #bbbbbb;
+      --border: #2a2a2a;
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,10,10,0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #000 !important;
+      padding: 0.45rem 1.1rem !important;
+      border-radius: var(--radius);
+    }
+    .nav-cta:hover { background: var(--accent-dim) !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 4px;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 9rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(8rem, 22vw, 22rem);
+      color: rgba(212,255,0,0.04);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.02em;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: -0.01em;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-title .accent-line { color: var(--accent); display: block; }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-dim);
+      max-width: 520px;
+      margin: 2rem 0 2.5rem;
+      line-height: 1.75;
+    }
+    .hero-desde {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      background: rgba(212,255,0,0.08);
+      border: 1px solid rgba(212,255,0,0.25);
+      border-radius: var(--radius);
+      padding: 0.5rem 1rem;
+      margin-bottom: 2rem;
+    }
+    .hero-desde .desde-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .hero-desde .desde-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .hero-desde .desde-unit {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-dim); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* SECTION BASE */
+    .section-wrap { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-divider { width: 100%; height: 1px; background: var(--border); }
+    .section-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
+    }
+
+    /* SOBRE MÍ */
+    #sobre .inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .sobre-text p {
+      color: var(--text-dim);
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+    .sobre-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .value-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      background: var(--bg2);
+    }
+    .value-icon { font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .value-title { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.2rem; }
+    .value-desc { font-size: 0.75rem; color: var(--text-muted); }
+    .sobre-card-big {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .sobre-card-big::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+    .big-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+    .big-role {
+      color: var(--accent);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.83rem;
+      color: var(--text-dim);
+      margin-bottom: 0.6rem;
+    }
+    .cert-dot {
+      width: 5px; height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* SERVICIOS Y PRECIOS */
+    .servicios-intro {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-bottom: 2.5rem;
+      max-width: 560px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      width: fit-content;
+      margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.3rem;
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #000;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Precio cards */
+    .precios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .precio-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .precio-card:hover { border-color: rgba(212,255,0,0.4); transform: translateY(-2px); }
+    .precio-card.highlight { border-color: var(--accent); background: var(--bg3); }
+    .precio-nombre {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    .precio-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--text);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .precio-num span {
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+    .precio-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+    .precio-features { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .precio-features li {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .precio-features li::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.55em;
+    }
+    .oferta-box {
+      margin-top: 2rem;
+      border: 1px solid rgba(212,255,0,0.2);
+      border-radius: 8px;
+      padding: 1.5rem;
+      background: rgba(212,255,0,0.04);
+    }
+    .oferta-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .oferta-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .oferta-pill {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+    .oferta-pill strong { color: var(--accent); }
+
+    /* PLANES */
+    .planes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .plan-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .plan-card:hover { border-color: rgba(212,255,0,0.4); transform: translateY(-3px); }
+    .plan-card.vip {
+      border-color: var(--accent);
+      background: var(--bg3);
+    }
+    .plan-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: var(--accent);
+      color: #000;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+    }
+    .plan-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .plan-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.25rem;
+    }
+    .plan-plus {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .plan-features li {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      line-height: 1.5;
+    }
+    .plan-features li::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.6em;
+    }
+    .plan-note {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* PROCESO */
+    .proceso-steps { margin-top: 3rem; }
+    .proceso-step {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 2rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .proceso-step:last-child { border-bottom: none; }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .step-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
+    .step-desc { color: var(--text-muted); font-size: 0.85rem; line-height: 1.7; }
+
+    /* CONTACTO */
+    #contacto .inner { max-width: 700px; }
+    .contacto-intro {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    input, textarea, select {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      padding: 0.75rem 1rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    input::placeholder, textarea::placeholder { color: var(--text-muted); }
+    textarea { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      margin-top: 1.25rem;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+      letter-spacing: 0.02em;
+    }
+    .btn-submit:hover { background: var(--accent-dim); transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .form-status {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      display: none;
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(212,255,0,0.08);
+      border: 1px solid rgba(212,255,0,0.25);
+      color: var(--accent);
+    }
+    .form-status.error {
+      display: block;
+      background: rgba(255,80,80,0.08);
+      border: 1px solid rgba(255,80,80,0.25);
+      color: #ff7070;
+    }
+
+    /* FOOTER */
+    .footer-wrap {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.08em; }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy { color: var(--text-muted); font-size: 0.72rem; width: 100%; text-align: center; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; gap: 1rem; }
+      .nav-links.open {
+        display: flex;
+        position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: var(--bg);
+        padding: 2rem;
+        border-bottom: 1px solid var(--border);
+        z-index: 99;
+      }
+      .hamburger { display: flex; }
+      #sobre .inner { grid-template-columns: 1fr; gap: 3rem; }
+      .sobre-values { grid-template-columns: 1fr; }
+      .planes-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+      .tabs { width: 100%; }
+      .tab-btn { flex: 1; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">FITNESS <span>BALLART</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-bg-text" aria-hidden="true">FIT</div>
+  <p class="hero-eyebrow">Entrenador Personal · Online & Presencial</p>
+  <h1 class="hero-title">
+    CAMBIA<br>
+    <span class="accent-line">TU CUERPO.</span>
+    CAMBIA<br>TU VIDA.
+  </h1>
+  <p class="hero-sub">
+    Planes de entrenamiento y orientación nutricional 100% personalizados.
+    Sin excusas, sin plantillas genéricas. Solo resultados reales.
+  </p>
+  <div class="hero-desde">
+    <span class="desde-label">Desde</span>
+    <span class="desde-price">20€</span>
+    <span class="desde-unit">/ mes</span>
+  </div>
+  <div class="hero-actions">
+    <a href="#contacto" class="btn-primary">Solicita tu valoración gratuita</a>
+    <a href="#servicios" class="btn-outline">Ver servicios y precios</a>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SOBRE MÍ -->
+<section id="sobre" class="section-wrap">
+  <div class="inner">
+    <div class="sobre-text">
+      <p class="section-eyebrow">Sobre mí</p>
+      <h2 class="section-title">ERIC BALLART</h2>
+      <p>Soy entrenador personal con pasión por ayudar a las personas a alcanzar su mejor versión. No creo en las dietas milagro ni en los entrenos imposibles: creo en la constancia, la progresión y los hábitos sostenibles.</p>
+      <p>Cada cliente es un caso único. Por eso diseño cada plan desde cero, adaptado a tu cuerpo, tu tiempo y tus objetivos reales. Trabajo la sobrecarga progresiva para que no pares de mejorar semana a semana.</p>
+      <div class="sobre-values">
+        <div class="value-item">
+          <div class="value-icon">⚡</div>
+          <div class="value-title">Progresión real</div>
+          <div class="value-desc">Sobrecarga progresiva orientada a hipertrofia y fuerza</div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">📊</div>
+          <div class="value-title">Seguimiento continuo</div>
+          <div class="value-desc">Revisión técnica y ajustes según tu evolución</div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🎯</div>
+          <div class="value-title">100% personalizado</div>
+          <div class="value-desc">Ningún plan es igual. El tuyo es solo tuyo</div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">💬</div>
+          <div class="value-title">Dudas en 24h</div>
+          <div class="value-desc">Soporte de lunes a viernes para cualquier consulta</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sobre-card-big">
+        <div class="big-name">ERIC<br>BALLART</div>
+        <div class="big-role">Entrenador Personal</div>
+        <div class="cert-item"><span class="cert-dot"></span>Orientación Nutricional Deportiva</div>
+        <div class="cert-item"><span class="cert-dot"></span>Evaluación de esfuerzo mediante Escala de Borg (6-20)</div>
+        <div class="cert-item"><span class="cert-dot"></span>Entrenamiento Online y Presencial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERVICIOS Y PRECIOS -->
+<section id="servicios" class="section-wrap">
+  <p class="section-eyebrow">Servicios y precios</p>
+  <h2 class="section-title">¿QUÉ OFREZCO?</h2>
+  <p class="servicios-intro">Elige entre modalidad online o presencial. Todos los planes incluyen orientación nutricional. Los planes trimestrales siempre incluyen orientación nutricional.</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="online">Online</button>
+    <button class="tab-btn" data-tab="presencial">Presencial</button>
+    <button class="tab-btn" data-tab="grupos">Grupos</button>
+  </div>
+
+  <!-- ONLINE -->
+  <div class="tab-panel active" id="tab-online">
+    <div class="precios-grid">
+      <div class="precio-card">
+        <div class="precio-nombre">Entrenamiento solo</div>
+        <div class="precio-num">20€<span>/mes</span></div>
+        <div class="precio-desc">Plan de entrenamiento desde casa, sin orientación nutricional incluida.</div>
+        <ul class="precio-features">
+          <li>Rutina semanal personalizada</li>
+          <li>Adaptada a tu equipamiento</li>
+        </ul>
+      </div>
+      <div class="precio-card highlight">
+        <div class="precio-nombre">Entrenamiento + Orientación nutricional</div>
+        <div class="precio-num">25€<span>/mes</span></div>
+        <div class="precio-desc">La combinación perfecta para maximizar resultados desde casa.</div>
+        <ul class="precio-features">
+          <li>Rutina semanal personalizada</li>
+          <li>Orientación nutricional incluida</li>
+          <li>Seguimiento de progreso</li>
+        </ul>
+      </div>
+      <div class="precio-card">
+        <div class="precio-nombre">Trimestral (3 meses)</div>
+        <div class="precio-num">80€<span>/trimestre</span></div>
+        <div class="precio-desc">Ahorra comprometiendo 3 meses. Orientación nutricional incluida.</div>
+        <ul class="precio-features">
+          <li>Entrenamiento + nutrición incluida</li>
+          <li>Mayor progresión garantizada</li>
+          <li>Revisión mensual del plan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRESENCIAL -->
+  <div class="tab-panel" id="tab-presencial">
+    <div class="precios-grid">
+      <div class="precio-card">
+        <div class="precio-nombre">Entrenamiento personal solo</div>
+        <div class="precio-num">40€<span>/mes</span></div>
+        <div class="precio-desc">Sesiones de entrenamiento presencial sin orientación nutricional.</div>
+        <ul class="precio-features">
+          <li>Sesiones personalizadas</li>
+          <li>Corrección de técnica en vivo</li>
+        </ul>
+      </div>
+      <div class="precio-card highlight">
+        <div class="precio-nombre">Entrenamiento personal + Nutrición</div>
+        <div class="precio-num">45€<span>/mes</span></div>
+        <div class="precio-desc">Entrenamiento presencial con orientación nutricional incluida.</div>
+        <ul class="precio-features">
+          <li>Sesiones presenciales</li>
+          <li>Corrección técnica en directo</li>
+          <li>Pauta nutricional personalizada</li>
+        </ul>
+      </div>
+      <div class="precio-card">
+        <div class="precio-nombre">Trimestral presencial</div>
+        <div class="precio-num">90€<span>/trimestre</span></div>
+        <div class="precio-desc">3 meses de entrenamiento presencial. Orientación nutricional incluida.</div>
+        <ul class="precio-features">
+          <li>Todo lo del plan mensual</li>
+          <li>Mejor precio por compromiso</li>
+          <li>Revisión trimestral completa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRUPOS -->
+  <div class="tab-panel" id="tab-grupos">
+    <div class="precios-grid">
+      <div class="precio-card">
+        <div class="precio-nombre">Clase grupal (1 clase)</div>
+        <div class="precio-num">9€<span>/clase</span></div>
+        <div class="precio-desc">Máximo 10 personas. Hasta 2 clases por semana disponibles.</div>
+        <ul class="precio-features">
+          <li>Grupos reducidos (máx. 10 pers.)</li>
+          <li>Hasta 2 clases semanales</li>
+        </ul>
+      </div>
+      <div class="precio-card highlight">
+        <div class="precio-nombre">Clases grupales mensual</div>
+        <div class="precio-num">25€<span>/mes</span></div>
+        <div class="precio-desc">Acceso mensual a todas las clases grupales disponibles.</div>
+        <ul class="precio-features">
+          <li>Máx. 10 personas por clase</li>
+          <li>Acceso ilimitado al mes</li>
+          <li>Dinámica grupal motivadora</li>
+        </ul>
+      </div>
+      <div class="precio-card">
+        <div class="precio-nombre">Clases grupales trimestral</div>
+        <div class="precio-num">60€<span>/trimestre</span></div>
+        <div class="precio-desc">3 meses de clases grupales al mejor precio.</div>
+        <ul class="precio-features">
+          <li>Todo lo del plan mensual</li>
+          <li>Mejor precio por 3 meses</li>
+        </ul>
+      </div>
+      <div class="precio-card">
+        <div class="precio-nombre">Especialidad + Nutrición</div>
+        <div class="precio-num">40€<span>/mes</span></div>
+        <div class="precio-desc">Entrenamiento de especialidad con orientación nutricional incluida.</div>
+        <ul class="precio-features">
+          <li>Enfoque especializado</li>
+          <li>Orientación nutricional</li>
+          <li>Plan personalizado</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="oferta-box">
+      <div class="oferta-title">Oferta si vienes con amigos</div>
+      <div class="oferta-items">
+        <div class="oferta-pill">Sin amigo EP → <strong>30€/pers/mes</strong></div>
+        <div class="oferta-pill">Con 1 amigo → <strong>30€/pers/mes</strong></div>
+        <div class="oferta-pill">Con amigo C.0 → <strong>30€/pers/mes</strong></div>
+        <div class="oferta-pill">Con amigo C.6 → <strong>20€/pers/mes</strong></div>
+        <div class="oferta-pill">Trimestral: se resta el mismo importe</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PLANES -->
+<section id="planes" class="section-wrap">
+  <p class="section-eyebrow">Niveles de seguimiento</p>
+  <h2 class="section-title">ELIGE TU PLAN</h2>
+  <p class="servicios-intro">Todos los servicios pueden combinarse con uno de estos niveles de seguimiento. El plan Premium suma +15€ y el VIP suma +25€ sobre el precio base.</p>
+  <div class="planes-grid">
+
+    <div class="plan-card">
+      <div class="plan-label">Plan</div>
+      <div class="plan-name">Básico</div>
+      <div class="plan-plus">Incluido en el precio base</div>
+      <ul class="plan-features">
+        <li>Seguimiento y revisión técnica cada 2 semanas</li>
+        <li>Dudas respondidas en menos de 24h (L-V)</li>
+        <li>Ajustes del plan según progreso</li>
+      </ul>
+      <div class="plan-note">Ideal si ya tienes experiencia y buscas estructura.</div>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-label">Plan</div>
+      <div class="plan-name">Premium</div>
+      <div class="plan-plus">+15€ sobre precio base</div>
+      <ul class="plan-features">
+        <li>Seguimiento semanal del progreso</li>
+        <li>Videollamada mensual de revisión</li>
+        <li>Revisión técnica cada 2 semanas</li>
+        <li>Dudas respondidas en menos de 24h (L-V)</li>
+      </ul>
+      <div class="plan-note">Para quienes quieren más contacto y revisión frecuente.</div>
+    </div>
+
+    <div class="plan-card vip">
+      <div class="plan-badge">Más completo</div>
+      <div class="plan-label">Plan</div>
+      <div class="plan-name">VIP</div>
+      <div class="plan-plus">+25€ sobre precio base</div>
+      <ul class="plan-features">
+        <li>Seguimiento casi diario</li>
+        <li>Vídeos personales de corrección técnica</li>
+        <li>Videollamada cada 2 semanas + revisión técnica</li>
+        <li>Dudas en menos de 24h (L-V)</li>
+        <li>Check-in semanal: peso, hambre, energía, estrés, sueño, pasos, adaptación y dificultad</li>
+      </ul>
+      <div class="plan-note">El seguimiento más completo para resultados máximos.</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROCESO -->
+<section id="proceso" class="section-wrap">
+  <p class="section-eyebrow">El proceso</p>
+  <h2 class="section-title">ASÍ EMPEZAMOS</h2>
+  <div class="proceso-steps">
+    <div class="proceso-step">
+      <div class="step-num">01</div>
+      <div>
+        <div class="step-title">Rellenas el formulario</div>
+        <div class="step-desc">Me cuentas tu nombre, edad, objetivos, patologías, por qué quieres entrenar y cómo contactarte. Así llego a la primera reunión ya preparado.</div>
+      </div>
+    </div>
+    <div class="proceso-step">
+      <div class="step-num">02</div>
+      <div>
+        <div class="step-title">Reunión presencial de valoración</div>
+        <div class="step-desc">Siempre intentamos una reunión en persona para conocernos. Hablo contigo en profundidad, evaluamos tu nivel con la escala de Borg (6-20) y establecemos la línea de salida.</div>
+      </div>
+    </div>
+    <div class="proceso-step">
+      <div class="step-num">03</div>
+      <div>
+        <div class="step-title">Foto de antes y diseño de tu plan</div>
+        <div class="step-desc">Pedimos consentimiento para una foto inicial. Diseño tu plan de entrenamiento (y nutrición si aplica) desde cero, adaptado al 100% a ti. Nada de plantillas.</div>
+      </div>
+    </div>
+    <div class="proceso-step">
+      <div class="step-num">04</div>
+      <div>
+        <div class="step-title">Empezamos y progresamos</div>
+        <div class="step-desc">Accedes a tu plan y comenzamos con sobrecarga progresiva. Revisamos resultados cada semana o cada 2 semanas según tu plan, y ajustamos todo lo necesario para que no pares de mejorar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto" class="section-wrap">
+  <div class="inner">
+    <p class="section-eyebrow">Contacto</p>
+    <h2 class="section-title">EMPIEZA HOY</h2>
+    <p class="contacto-intro">
+      Rellena el formulario y te respondo en menos de 24h. La primera valoración es gratuita y sin compromiso.
+    </p>
+
+    <form id="contactForm" novalidate>
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required />
+        </div>
+        <div class="form-group">
+          <label for="edad">Edad *</label>
+          <input type="number" id="edad" name="edad" placeholder="Tu edad" min="16" max="80" required />
+        </div>
+        <div class="form-group">
+          <label for="sexo">Sexo</label>
+          <select id="sexo" name="sexo">
+            <option value="">Selecciona</option>
+            <option value="Hombre">Hombre</option>
+            <option value="Mujer">Mujer</option>
+            <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" />
+        </div>
+        <div class="form-group">
+          <label for="instagram">Usuario de Instagram</label>
+          <input type="text" id="instagram" name="instagram" placeholder="@tu_usuario" />
+        </div>
+
+        <div class="form-group full">
+          <label for="objetivos">Objetivos *</label>
+          <input type="text" id="objetivos" name="objetivos" placeholder="Ej: perder grasa, ganar músculo, mejorar rendimiento..." required />
+        </div>
+        <div class="form-group full">
+          <label for="patologias">Patologías o lesiones</label>
+          <input type="text" id="patologias" name="patologias" placeholder="Indica cualquier lesión, limitación o condición de salud relevante (o ninguna)" />
+        </div>
+        <div class="form-group full">
+          <label for="servicio">Servicio de interés</label>
+          <select id="servicio" name="servicio">
+            <option value="">Selecciona un servicio</option>
+            <option value="Online solo">Online — Entrenamiento solo (20€/mes)</option>
+            <option value="Online + nutrición">Online — Entrenamiento + Nutrición (25€/mes)</option>
+            <option value="Online trimestral">Online — Trimestral (80€)</option>
+            <option value="Presencial solo">Presencial — Entrenamiento solo (40€/mes)</option>
+            <option value="Presencial + nutrición">Presencial — Entrenamiento + Nutrición (45€/mes)</option>
+            <option value="Presencial trimestral">Presencial — Trimestral (90€)</option>
+            <option value="Grupos">Clases grupales</option>
+            <option value="No sé aún">No sé aún, necesito orientación</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="porque">¿Por qué quieres empezar ahora? *</label>
+          <textarea id="porque" name="porque" placeholder="Cuéntame tu motivación, tu situación actual, cuánto tiempo llevas entrenando..." required></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">Enviar solicitud</button>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-wrap">
+    <div class="footer-logo">FITNESS <span>BALLART</span></div>
+    <ul class="footer-links">
+      <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#planes">Planes</a></li>
+      <li><a href="https://instagram.com/TU_USUARIO_IG" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Fitness Ballart · Todos los derechos reservados · eric.ballart10@gmail.com</div>
+  </div>
+</footer>
+
+<script>
+  /* EmailJS */
+  (function() { emailjs.init({ publicKey: "wACKfswe3uSXFzq8N" }); })();
+
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const status = document.getElementById('formStatus');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nombre   = document.getElementById('nombre').value.trim();
+    const edad     = document.getElementById('edad').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const porque   = document.getElementById('porque').value.trim();
+    const objetivos = document.getElementById('objetivos').value.trim();
+
+    if (!nombre || !email || !porque || !objetivos || !edad) {
+      showStatus('Por favor, rellena los campos obligatorios (*).', 'error');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showStatus('El email no parece válido. Revísalo.', 'error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando…';
+
+    const params = {
+      nombre:    nombre,
+      edad:      edad,
+      sexo:      document.getElementById('sexo').value || '—',
+      email:     email,
+      telefono:  document.getElementById('telefono').value.trim() || '—',
+      instagram: document.getElementById('instagram').value.trim() || '—',
+      objetivos: objetivos,
+      patologias: document.getElementById('patologias').value.trim() || 'Ninguna',
+      servicio:  document.getElementById('servicio').value || 'No especificado',
+      porque:    porque,
+    };
+
+    emailjs.send("service_rezx2uq", "template_0jvyjca", params)
+      .then(function() {
+        showStatus('¡Solicitud enviada! Te respondo en menos de 24h. Revisa también el spam.', 'success');
+        form.reset();
+      })
+      .catch(function(err) {
+        console.error('EmailJS error:', err);
+        showStatus('Algo ha fallado. Escríbeme directamente a eric.ballart10@gmail.com', 'error');
+      })
+      .finally(function() {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar solicitud';
+      });
+  });
+
+  function showStatus(msg, type) {
+    status.textContent = msg;
+    status.className = 'form-status ' + type;
+    status.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* Tabs */
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* Hamburger */
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  document.querySelectorAll('#navLinks a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
